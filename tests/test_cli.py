@@ -34,6 +34,25 @@ def test_record_without_key_is_blocked(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "results" / "record-status.json").read_text())["status"] == "blocked"
 
 
+def test_record_provider_failure_writes_a_failed_status(tmp_path, monkeypatch):
+    """Broken case: a provider error used to end in a traceback and leave the old status file."""
+    import urllib.error
+
+    import recallbench.record
+
+    def refuse(*a, **k):
+        raise urllib.error.HTTPError("https://api.groq.com", 401, "Unauthorized", None, None)
+
+    monkeypatch.setenv("GROQ_API_KEY", "test-not-a-real-key")
+    monkeypatch.setattr(recallbench.record, "record", refuse)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / "record-status.json").write_text('{"status": "blocked"}')
+    assert main(["record"]) == 4
+    status = json.loads((tmp_path / "results" / "record-status.json").read_text())
+    assert status["status"] == "failed" and "HTTPError" in status["reason"]
+
+
 def test_demo(capsys):
     assert main(["demo", "--seed", "2"]) == 0
     out = capsys.readouterr().out

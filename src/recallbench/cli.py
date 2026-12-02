@@ -110,7 +110,19 @@ def cmd_record(a) -> int:
         out.write_text(json.dumps(status, indent=1) + "\n")
         print(f"record mode blocked: {status['reason']} Wrote {out}.")
         return 3
-    res = record(client, a.seed, a.personas)
+    try:
+        res = record(client, a.seed, a.personas)
+    except (OSError, KeyError, ValueError) as err:
+        # A refused or broken provider call. Record a failed status instead of a traceback,
+        # so the status file never keeps an older "blocked" or "ran" line after a failed run.
+        status = {
+            "status": "failed",
+            "date": date.today().isoformat(),
+            "reason": f"the provider call failed ({type(err).__name__}: {str(err)[:120]}), so no results were saved.",
+        }
+        out.write_text(json.dumps(status, indent=1) + "\n")
+        print(f"record mode failed: {status['reason']} Wrote {out}.")
+        return 4
     res["status"] = "ran"
     out.write_text(json.dumps(res, indent=1) + "\n")
     print(f"record run done with {res['meta']['calls']} calls. Wrote {out}.")
