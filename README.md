@@ -151,8 +151,31 @@ Exit codes:
 | 1 | a check failed (`truth` found a wrong answer, `readme --check` found stale blocks) |
 | 2 | refused: final numbers from the tuning seed, or bad arguments |
 | 3 | record mode blocked: no provider key |
+| 4 | record mode failed: the provider refused or broke a call |
 
 To add a strategy, subclass `Strategy` in [src/recallbench/strategies.py](src/recallbench/strategies.py), give it `ingest`, `retrieve` and `dump`, and add it to `NAMES` and `make`. The budget, leak and forget tests then run on it.
+
+### Environment variables
+
+Only record mode reads a key. The names are in `.env.example`: `GROQ_API_KEY` for `--provider groq` and `OPENROUTER_API_KEY` for `--provider openrouter`. Keep keys in your shell or a git ignored `.env` file. Never commit one.
+
+### Deploy
+
+There is nothing to deploy. recallbench is a local command line benchmark. Day to day steps are in [RUNBOOK.md](RUNBOOK.md).
+
+### Folder map
+
+| Folder | What is in it |
+| --- | --- |
+| `src/recallbench/` | The package. Generator, questions, reader, strategies, runner, record mode |
+| `tests/` | The pytest suite. It runs offline |
+| `results/` | Result files and the record mode status. This README reads its numbers from here |
+| `examples/` | Two users and their questions as JSONL |
+| `scripts/` | Link checker and social preview |
+| `evals/` | Behaviour cases for the strategies and record mode |
+| `docs/` | Decision guide, walkthrough, interview notes and the build prompt |
+
+Agent rules are in [AGENTS.md](AGENTS.md). What the strategies and record mode may do is in [SCOPE.md](SCOPE.md).
 
 ## Limits
 

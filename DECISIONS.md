@@ -1,5 +1,19 @@
 # Decisions
 
+Newest entry on top, right after the --- line. New entries use the D-00X format. The one line entries below the new ones are the original build log, kept as written.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR. Added AGENTS.md, RUNBOOK.md, SCOPE.md, evals/cases.jsonl and .gitattributes, a hygiene CI job (required files, no tracked env files, gitleaks), and a failed status with exit code 4 when record mode hits a provider error.
+- Why: Every repo now has the same agent rules, the same safety checks in CI and a runbook. A provider error in record mode ended in a traceback and left the old status file in place, so the README could report a stale reason.
+- Options we skipped: Moving the existing one line entries into the new format (it would rewrite history for no gain). Saving partial record results (a half run is not comparable to the offline numbers).
+- Undo cost: low. Revert the merge commit.
+
+## Original build log
+
 One line per choice: what, the options weighed, and why.
 
 - 2026-11-21 Name: `recallbench`. PyPI and npm both answered 404 for `recallbench` on 2026-11-21. The brief checked the backups `memgauge` and `forgetbench` on 2026-11-20 and found no well-known project. Kept the first free name, which matches the repo.
