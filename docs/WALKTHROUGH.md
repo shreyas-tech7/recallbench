@@ -30,13 +30,14 @@ The generator invents users and their chats. Each memory strategy reads the chat
 - `test_llm.py` runs record mode against a fake server on this machine.
 - `test_cli.py` runs each command.
 - `test_repo.py` checks the README order, the generated numbers, the writing rules and the shipped files.
+- `test_evals.py` checks that every case in `evals/cases.jsonl` names a test that exists.
 
 ## Results and docs
 
 - `results/final-seed4049.json` holds the headline numbers.
 - `results/second-seed90210.json` is the rerun on a second fresh seed.
 - `results/tune-seed1.json` is the seed used while building.
-- `results/record-status.json` says why record mode did not run.
+- `results/record-status.json` says why record mode did not run, or why it failed.
 - `docs/DECISION_GUIDE.md` helps a team pick a strategy.
 - `docs/INTERVIEW_QA.md` answers likely questions about the design.
 - `docs/index.html` shows the tables as a page.
@@ -52,5 +53,9 @@ The generator invents users and their chats. Each memory strategy reads the chat
 - `PROGRESS.md`, `BLOCKERS.md` and `DECISIONS.md` are the build's memory.
 - `scripts/check_links.py` checks every link in the docs.
 - `scripts/make_social_preview.py` draws the social preview image.
-- `.github/workflows/ci.yml` runs the checks on every push.
+- `.github/workflows/ci.yml` runs the checks on every push. Its hygiene job checks the required files, refuses tracked env files and runs gitleaks.
+- `AGENTS.md` holds the shared agent rules and this repo's commands. `CLAUDE.md` loads it.
+- `RUNBOOK.md` says how to start, stop, roll back and check the benchmark, and how to rotate a key.
+- `SCOPE.md` says what the strategies and record mode may do. `evals/cases.jsonl` lists behaviour cases, each tied to a test.
+- `.gitattributes` sets LF line endings and marks images as binary.
 - `.github/workflows/bench.yml` runs the benchmark by hand.
